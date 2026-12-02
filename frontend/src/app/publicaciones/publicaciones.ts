@@ -1,5 +1,4 @@
 import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators, FormsModule } from '@angular/forms';
 import { PublicacionesService } from '../core/services/publicaciones.service';
@@ -7,11 +6,19 @@ import { AuthService } from '../core/services/auth.service';
 
 import { BuscadorUsuariosPipe } from '../shared/pipes/buscador-usuarios-pipe';
 import { UsuariosService } from '../core/services/usuario.service';
+import { TiempoPublicacionPipe } from '../shared/pipes/tiempo-publicacion-pipe';
+import { LimitarTextoPipe } from '../shared/pipes/limitar-texto-pipe';
+import { ResaltarTextoDirective } from '../shared/directives/resaltar-texto.directive';
+import { AutofocusDirective } from '../shared/directives/autofocus.directive';
+import { ClickAfueraDirective } from '../shared/directives/click-afuera.directive';
+
 
 
 @Component({
   standalone: true,
-  imports: [RouterLink, DatePipe, ReactiveFormsModule, FormsModule, BuscadorUsuariosPipe ],
+  imports: [RouterLink, ReactiveFormsModule, FormsModule, BuscadorUsuariosPipe,
+     TiempoPublicacionPipe, LimitarTextoPipe, ResaltarTextoDirective, AutofocusDirective,
+     ClickAfueraDirective],
   selector: 'app-publicaciones',
   styleUrl: './publicaciones.css',
   templateUrl: './publicaciones.html',

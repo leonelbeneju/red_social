@@ -28,7 +28,7 @@
 
     <section class="buscador-usuarios">
 
-      <h3>Encontrá a otros usuarios</h3>
+      <h3>buscar usuarios</h3>
 
       <div class="campo-busqueda">
         <input
@@ -92,9 +92,13 @@
     </button>
 
     @if (mostrarFormulario) {
-      <section class="formulario-publicacion">
+      <section
+        class="formulario-publicacion"
+        appClickAfuera
+        (appClickAfuera)="mostrarFormulario = false"
+      >
 
-        <h3>Compartí algo con la comunidad</h3>
+        <h3>Comparti tu aporte con la comunidad</h3>
 
         <form [formGroup]="formularioPublicacion"
               (ngSubmit)="crearPublicacion()">
@@ -105,6 +109,7 @@
             type="text"
             formControlName="titulo"
             placeholder="¿De qué querés hablar?"
+            appAutofocus
           >
 
           @if (formularioPublicacion.get('titulo')?.touched &&
@@ -174,7 +179,7 @@
     <section class="lista-publicaciones">
 
       @for (publicacion of publicaciones; track publicacion._id) {
-        <article class="publicacion">
+        <article class="publicacion" appResaltarTexto>
 
           <div class="autor">
             <div class="avatar">
@@ -186,12 +191,12 @@
                 {{ publicacion.autor?.nombre || 'Usuario' }}
                 {{ publicacion.autor?.apellido || '' }}
               </h4>
-              <span>{{ publicacion.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+              <span>{{ publicacion.createdAt | tiempoPublicacion }}</span>
             </div>
           </div>
 
           <h3>{{ publicacion.titulo }}</h3>
-          <p>{{ publicacion.mensaje }}</p>
+          <p>{{ publicacion.mensaje | limitarTexto:250 }}</p>
 
           @if (publicacion.imagen) {
             <img

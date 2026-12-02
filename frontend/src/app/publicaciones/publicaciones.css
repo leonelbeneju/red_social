@@ -119,6 +119,155 @@
   transform: translateY(-2px);
 }
 
+
+/* BUSCADOR DE USUARIOS */
+
+.buscador-usuarios {
+  width: 100%;
+  background: #f8f8f3;
+  border: 2px solid #176b3e;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.buscador-usuarios h3 {
+  color: #176b3e;
+  font-size: 19px;
+  margin: 0 0 5px;
+}
+
+.buscador-usuarios h3::before {
+  content: '⚽ ';
+}
+
+.campo-busqueda {
+  display: flex;
+  gap: 10px;
+  margin-top: 17px;
+}
+
+.campo-busqueda input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid #cbd9ce;
+  border-radius: 9px;
+  background: white;
+  color: #26352b;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: .2s;
+}
+
+.campo-busqueda input:focus {
+  border-color: #176b3e;
+  box-shadow: 0 0 0 3px rgba(23, 107, 62, 0.12);
+}
+
+.campo-busqueda button {
+  padding: 0 22px;
+  background: #176b3e;
+  color: white;
+  border-radius: 9px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.campo-busqueda button:hover:not(:disabled) {
+  background: #10532f;
+  transform: translateY(-1px);
+}
+
+.campo-busqueda button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.buscador-usuarios > p {
+  color: #68756b;
+  font-size: 13px;
+  margin: 15px 0 0;
+}
+
+.resultados-usuarios {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.resultado-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: white;
+  border: 1px solid #dce8de;
+  border-radius: 10px;
+  transition: .2s;
+}
+
+.resultado-usuario:hover {
+  border-color: #176b3e;
+  background: #f1f8f2;
+  transform: translateX(3px);
+}
+
+.resultado-usuario img {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid #176b3e;
+}
+
+.resultado-usuario .avatar {
+  border: 2px solid #176b3e;
+}
+
+.resultado-usuario div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.resultado-usuario strong {
+  color: #176b3e;
+  font-size: 14px;
+}
+
+.resultado-usuario span {
+  color: #777;
+  font-size: 12px;
+}
+
+/* BUSCADOR RESPONSIVE */
+
+@media (max-width: 600px) {
+  .buscador-usuarios {
+    padding: 17px;
+  }
+
+  .campo-busqueda {
+    gap: 7px;
+  }
+
+  .campo-busqueda input {
+    font-size: 12px;
+    padding: 11px;
+  }
+
+  .campo-busqueda button {
+    padding: 0 14px;
+    font-size: 12px;
+  }
+}
+
+
 /* FORMULARIO */
 
 .formulario-publicacion {
